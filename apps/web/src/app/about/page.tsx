@@ -27,9 +27,18 @@ const OFFER = [
 ];
 
 const PROMISES = [
-  { title: "Reviewed before it goes live", body: "Every new listing is checked by our team before it appears on the site." },
-  { title: "Clear prices", body: "Listings show the asking price or monthly rent up front, so there are no surprises when you call." },
-  { title: "Free to post", body: "Owners can list a property or car without paying. Optional promotion will come later." },
+  {
+    title: "Reviewed before it goes live",
+    body: "Every new listing is checked by our team before it appears on the site.",
+  },
+  {
+    title: "Clear prices",
+    body: "Listings show the asking price or monthly rent up front, so there are no surprises when you call.",
+  },
+  {
+    title: "Free to post",
+    body: "Owners can list a property or car without paying. Optional promotion will come later.",
+  },
 ];
 
 export default function AboutPage() {
@@ -37,13 +46,16 @@ export default function AboutPage() {
     <>
       <section className="bg-brand/10">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-14 sm:py-20">
-          <span className="text-xs font-semibold uppercase tracking-wide text-brand">About us</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-brand">
+            About us
+          </span>
           <h1 className="max-w-2xl text-3xl font-bold text-balance sm:text-4xl">
             A simpler way to find a home, a plot or a car in Bangladesh
           </h1>
           <p className="max-w-xl text-subtle">
-            PropertyBD brings land, flats, houses, commercial space and cars together in one marketplace, so
-            buyers, tenants and sellers can find each other without the runaround.
+            PropertyBD brings land, flats, houses, commercial space and cars
+            together in one marketplace, so buyers, tenants and sellers can find
+            each other without the runaround.
           </p>
         </div>
       </section>
@@ -53,12 +65,15 @@ export default function AboutPage() {
           <h2 className="text-xl font-semibold">Why we started</h2>
           <div className="mt-3 flex flex-col gap-3 text-subtle">
             <p>
-              Looking for a place to live or a plot to buy usually means scrolling through social media groups,
-              calling numbers that no longer answer and finding out the price only at the end of the call.
+              Looking for a place to live or a plot to buy usually means
+              scrolling through social media groups, calling numbers that no
+              longer answer and finding out the price only at the end of the
+              call.
             </p>
             <p>
-              We are building PropertyBD to make that easier: real listings, clear prices and a direct line to
-              the person selling or renting. And because a move often comes with a new car, we put cars on the
+              We are building PropertyBD to make that easier: real listings,
+              clear prices and a direct line to the person selling or renting.
+              And because a move often comes with a new car, we put cars on the
               same site.
             </p>
           </div>
@@ -67,7 +82,10 @@ export default function AboutPage() {
           <h2 className="text-xl font-semibold">What we promise</h2>
           <ul className="mt-3 flex flex-col gap-3">
             {PROMISES.map((p) => (
-              <li key={p.title} className="rounded-xl border border-line bg-surface p-4">
+              <li
+                key={p.title}
+                className="rounded-xl border border-line bg-surface p-4"
+              >
                 <h3 className="font-semibold">{p.title}</h3>
                 <p className="mt-1 text-sm text-subtle">{p.body}</p>
               </li>
@@ -81,7 +99,10 @@ export default function AboutPage() {
           <h2 className="mb-6 text-xl font-semibold">What you can do here</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {OFFER.map((o) => (
-              <div key={o.title} className="rounded-xl border border-line bg-background p-5">
+              <div
+                key={o.title}
+                className="rounded-xl border border-line bg-background p-5"
+              >
                 <h3 className="font-semibold">{o.title}</h3>
                 <p className="mt-2 text-sm text-subtle">{o.body}</p>
               </div>
@@ -93,13 +114,32 @@ export default function AboutPage() {
       <section id="contact" className="mx-auto max-w-6xl px-4 pt-12">
         <h2 className="text-xl font-semibold">Contact us</h2>
         <p className="mt-2 max-w-xl text-subtle">
-          Questions about a listing, your account or advertising? Email us and we will get back to you.
+          Questions about a listing, your account or advertising? Call or email
+          us and we will get back to you.
         </p>
-        <div className="mt-4 inline-flex flex-col rounded-xl border border-line bg-surface p-4">
-          <span className="text-xs font-medium uppercase tracking-wide text-subtle">Email</span>
-          <a href="mailto:bdproperty16@gmail.com" className="mt-1 break-all font-semibold text-brand">
-            bdproperty16@gmail.com
-          </a>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
+            <span className="text-xs font-medium uppercase tracking-wide text-subtle">
+              Phone
+            </span>
+            <a
+              href="tel:+8801971871496"
+              className="mt-1 font-semibold text-brand"
+            >
+              01971-871496
+            </a>
+          </div>
+          <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
+            <span className="text-xs font-medium uppercase tracking-wide text-subtle">
+              Email
+            </span>
+            <a
+              href="mailto:bdproperty16@gmail.com"
+              className="mt-1 break-all font-semibold text-brand"
+            >
+              bdproperty16@gmail.com
+            </a>
+          </div>
         </div>
       </section>
 
@@ -107,7 +147,9 @@ export default function AboutPage() {
         <div className="flex flex-col items-start gap-4 rounded-2xl bg-brand/10 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <h2 className="text-xl font-semibold">Ready to start?</h2>
-            <p className="mt-1 text-sm text-subtle">Browse what is listed today, or tell us about yours.</p>
+            <p className="mt-1 text-sm text-subtle">
+              Browse what is listed today, or tell us about yours.
+            </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -116,7 +158,10 @@ export default function AboutPage() {
             >
               Browse listings
             </Link>
-            <Link href="/advertise" className="rounded-lg border border-line bg-surface px-6 py-2.5 text-sm font-semibold">
+            <Link
+              href="/advertise"
+              className="rounded-lg border border-line bg-surface px-6 py-2.5 text-sm font-semibold"
+            >
               Advertise with us
             </Link>
           </div>
