@@ -5,11 +5,15 @@ export function SiteHeader() {
   return (
     <header className="border-b border-line bg-surface">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="flex shrink-0 items-center gap-2 text-lg font-bold sm:text-xl">
-          <Image src="/logo-mark.png" alt="" width={40} height={40} priority className="h-8 w-8 sm:h-10 sm:w-10" />
-          <span>
-            Property<span className="text-brand">BD</span>
-          </span>
+        <Link href="/" className="flex shrink-0 items-center">
+          <Image
+            src="/logo-horizontal.png"
+            alt="PropertyBD home"
+            width={423}
+            height={120}
+            priority
+            className="h-9 w-auto sm:h-12"
+          />
         </Link>
         <nav className="flex gap-2.5 text-sm sm:gap-4">
           <Link href="/search?vertical=property&purpose=sale">Buy</Link>
