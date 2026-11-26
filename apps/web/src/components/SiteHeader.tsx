@@ -19,6 +19,7 @@ export function SiteHeader() {
           <Link href="/search?vertical=property&purpose=sale">Buy</Link>
           <Link href="/search?vertical=property&purpose=rent">Rent</Link>
           <Link href="/search?vertical=car">Cars</Link>
+          <Link href="/about" className="whitespace-nowrap">About us</Link>
           <Link href="/advertise" className="font-semibold text-brand">Advertise</Link>
         </nav>
       </div>
