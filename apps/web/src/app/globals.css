@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* PropertyBD design tokens. Brand green is a starter colour until the real brand is chosen. */
+:root {
+  --background: #f6f7f5;
+  --foreground: #1a1f1c;
+  --surface: #ffffff;
+  --muted: #eef1ee;
+  --line: #dde3de;
+  --subtle: #5b665f;
+  --brand: #0f7b4f;
+  --on-brand: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f1311;
+    --foreground: #e8ece9;
+    --surface: #171c19;
+    --muted: #222924;
+    --line: #2e3631;
+    --subtle: #9aa59e;
+    --brand: #34b27b;
+    --on-brand: #0b120e;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-subtle: var(--subtle);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

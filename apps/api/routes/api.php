@@ -1,0 +1,30 @@
+<?php
+
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\CarMakeController;
+use App\Http\Controllers\Api\V1\InquiryController;
+use App\Http\Controllers\Api\V1\ListingController;
+use App\Http\Controllers\Api\V1\LocationController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('v1')->group(function () {
+    Route::get('health', fn () => ['status' => 'ok']);
+
+    Route::middleware('throttle:10,1')->group(function () {
+        Route::post('auth/register', [AuthController::class, 'register']);
+        Route::post('auth/login', [AuthController::class, 'login']);
+    });
+
+    Route::get('locations', [LocationController::class, 'index']);
+    Route::get('car-makes', [CarMakeController::class, 'index']);
+    Route::get('listings', [ListingController::class, 'index']);
+    Route::get('listings/{slug}', [ListingController::class, 'show']);
+    Route::post('listings/{slug}/inquiries', [InquiryController::class, 'store'])->middleware('throttle:5,1');
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('auth/logout', [AuthController::class, 'logout']);
+        Route::get('auth/me', [AuthController::class, 'me']);
+        Route::get('me/listings', [ListingController::class, 'mine']);
+        Route::post('listings', [ListingController::class, 'store']);
+    });
+});

@@ -1,0 +1,7 @@
+# Root ignores. Each app keeps its own .gitignore as well.
+.DS_Store
+.idea/
+.vscode/
+*.log
+.env
+docker-data/
