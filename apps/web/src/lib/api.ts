@@ -9,6 +9,7 @@ export interface Location {
   name: string;
   slug: string;
   type: "division" | "district" | "area";
+  parent_id?: number | null;
 }
 
 export interface PropertyDetails {
@@ -103,4 +104,31 @@ export function formatBDT(amount: number): string {
 
 function trim(n: number) {
   return Number(n.toFixed(2)).toString();
+}
+
+export interface ValuationQuery {
+  purpose?: string;
+  type?: string;
+  location?: string;
+  size?: string;
+  size_unit?: string;
+}
+
+export interface Valuation {
+  purpose: Purpose;
+  type: PropertyDetails["type"];
+  size: number;
+  size_unit: NonNullable<PropertyDetails["size_unit"]>;
+  location: { slug: string; name: string };
+  compared_in: { slug: string; name: string; type: Location["type"] };
+  comparables: number;
+  enough_data: boolean;
+  price_per_unit?: { low: number; mid: number; high: number };
+  estimate?: { low: number; mid: number; high: number };
+}
+
+// Instant estimate from asking prices of similar listings. Null when the input is invalid or the API is down.
+export async function getValuation(q: Required<ValuationQuery>) {
+  const res = await get<{ data: Valuation }>(`/valuation?${new URLSearchParams(q).toString()}`);
+  return res?.data ?? null;
 }

@@ -31,6 +31,9 @@ class DemoListingSeeder extends Seeder
             ['chattogram-khulshi', 'rent', 'house', 'Duplex with garden in Khulshi, available from next month', 120000, 3200, 'sqft', 5, 4],
             ['sylhet-uposhohor', 'sale', 'flat', 'Brand new 3 bed flat in Uposhohor with rooftop access', 7500000, 1400, 'sqft', 3, 3],
             ['dhaka-tejgaon', 'rent', 'commercial', 'Open-plan office floor in Tejgaon industrial area', 250000, 5000, 'sqft', null, 2],
+            ['dhaka-mirpur', 'sale', 'flat', 'Corner 3 bed flat in Mirpur DOHS with two balconies', 9500000, 1250, 'sqft', 3, 3],
+            ['dhaka-mirpur', 'sale', 'flat', 'Compact 2 bed flat near Mirpur 1 bus stand, ready to move in', 7150000, 1100, 'sqft', 2, 2],
+            ['dhaka-mohammadpur', 'sale', 'flat', 'Third-floor 3 bed flat off Ring Road, Mohammadpur', 9800000, 1350, 'sqft', 3, 2],
         ];
         foreach ($properties as $i => [$loc, $purpose, $type, $title, $price, $size, $unit, $beds, $baths]) {
             $listing = $this->listing($seller, Listing::VERTICAL_PROPERTY, $purpose, $title, $price, $loc, $i);
