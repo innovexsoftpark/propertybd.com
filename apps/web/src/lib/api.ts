@@ -51,7 +51,8 @@ interface Paginated<T> {
   meta: { current_page: number; last_page: number; total: number };
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
 
 async function get<T>(path: string): Promise<T | null> {
   try {
@@ -80,18 +81,49 @@ export interface SearchParams {
 
 export async function searchListings(params: SearchParams = {}) {
   const qs = new URLSearchParams(
-    Object.entries(params).filter(([, v]) => v !== undefined && v !== "") as [string, string][],
+    Object.entries(params).filter(([, v]) => v !== undefined && v !== "") as [
+      string,
+      string,
+    ][],
   ).toString();
   return get<Paginated<Listing>>(`/listings${qs ? `?${qs}` : ""}`);
 }
 
 export async function getListing(slug: string) {
-  const res = await get<{ data: Listing }>(`/listings/${encodeURIComponent(slug)}`);
+  const res = await get<{ data: Listing }>(
+    `/listings/${encodeURIComponent(slug)}`,
+  );
   return res?.data ?? null;
 }
 
 export async function getLocations() {
   const res = await get<{ data: Location[] }>(`/locations`);
+  return res?.data ?? [];
+}
+
+/** Areas grouped under their district, so a list reads Dhaka › Gulshan, Banani, … */
+export function groupAreas(locations: Location[]): [string, Location[]][] {
+  const byId = new Map(locations.map((l) => [l.id, l]));
+  const groups = new Map<string, Location[]>();
+  for (const l of locations) {
+    if (l.type !== "area") continue;
+    const district = l.parent_id
+      ? (byId.get(l.parent_id)?.name ?? "Other")
+      : "Other";
+    groups.set(district, [...(groups.get(district) ?? []), l]);
+  }
+  return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b));
+}
+
+export interface CarMake {
+  id: number;
+  name: string;
+  slug: string;
+  models: { id: number; name: string; slug: string }[];
+}
+
+export async function getCarMakes() {
+  const res = await get<{ data: CarMake[] }>(`/car-makes`);
   return res?.data ?? [];
 }
 
@@ -129,6 +161,8 @@ export interface Valuation {
 
 // Instant estimate from asking prices of similar listings. Null when the input is invalid or the API is down.
 export async function getValuation(q: Required<ValuationQuery>) {
-  const res = await get<{ data: Valuation }>(`/valuation?${new URLSearchParams(q).toString()}`);
+  const res = await get<{ data: Valuation }>(
+    `/valuation?${new URLSearchParams(q).toString()}`,
+  );
   return res?.data ?? null;
 }

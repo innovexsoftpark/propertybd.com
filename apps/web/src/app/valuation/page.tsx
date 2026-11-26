@@ -4,6 +4,7 @@ import {
   formatBDT,
   getLocations,
   getValuation,
+  groupAreas,
   type Location,
   type Valuation,
   type ValuationQuery,
@@ -36,20 +37,6 @@ const EXAMPLE =
 
 const FIELD =
   "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm";
-
-/** Areas grouped under their district, so the list reads Dhaka › Gulshan, Banani, … */
-function groupAreas(locations: Location[]) {
-  const byId = new Map(locations.map((l) => [l.id, l]));
-  const groups = new Map<string, Location[]>();
-  for (const l of locations) {
-    if (l.type !== "area") continue;
-    const district = l.parent_id
-      ? (byId.get(l.parent_id)?.name ?? "Other")
-      : "Other";
-    groups.set(district, [...(groups.get(district) ?? []), l]);
-  }
-  return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b));
-}
 
 function isComplete(q: ValuationQuery): q is Required<ValuationQuery> {
   return Boolean(q.purpose && q.type && q.location && q.size && q.size_unit);
@@ -274,7 +261,7 @@ export default async function ValuationPage({ searchParams }: Props) {
               team before it goes live.
             </p>
             <Link
-              href="/advertise"
+              href="/post-property"
               className="mt-4 inline-block rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-on-brand"
             >
               List your property
