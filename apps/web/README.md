@@ -1,4 +1,4 @@
-# PropertyBD web (Next.js)
+# Asset Index web (Next.js)
 
 ```bash
 cp .env.example .env.local

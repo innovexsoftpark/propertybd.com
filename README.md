@@ -1,4 +1,4 @@
-# PropertyBD
+# Asset Index (repo: propertybd.com)
 
 A marketplace for buying, selling and renting land, flats, houses, commercial space and cars in Bangladesh.
 

@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Property price estimate",
   description:
-    "Get a free, instant price range for a flat, house, plot or commercial space in Bangladesh, based on the asking prices of similar listings on PropertyBD.",
+    "Get a free, instant price range for a flat, house, plot or commercial space in Bangladesh, based on the asking prices of similar listings on Asset Index.",
 };
 
 type Props = { searchParams: Promise<ValuationQuery> };
@@ -76,7 +76,7 @@ export default async function ValuationPage({ searchParams }: Props) {
             </h1>
             <p className="mt-4 max-w-xl text-subtle">
               Tell us what you have and where it is. We compare it with the
-              asking prices of similar listings on PropertyBD and give you a
+              asking prices of similar listings on Asset Index and give you a
               price range in seconds. Free, and no sign-in needed.
             </p>
             <p className="mt-4 text-sm text-subtle">
@@ -238,7 +238,7 @@ export default async function ValuationPage({ searchParams }: Props) {
               {[
                 {
                   q: "Is this an official valuation?",
-                  a: "No. It is a guide based on what sellers on PropertyBD are asking, not a certified valuation. A bank loan, a court case or a sale deed may need a valuation from a licensed surveyor.",
+                  a: "No. It is a guide based on what sellers on Asset Index are asking, not a certified valuation. A bank loan, a court case or a sale deed may need a valuation from a licensed surveyor.",
                 },
                 {
                   q: "Why can the real price be different?",
@@ -246,7 +246,7 @@ export default async function ValuationPage({ searchParams }: Props) {
                 },
                 {
                   q: "Why did I get no estimate?",
-                  a: "We only show a range when at least three similar listings exist. As more people list on PropertyBD, more areas will have enough to compare.",
+                  a: "We only show a range when at least three similar listings exist. As more people list on Asset Index, more areas will have enough to compare.",
                 },
                 {
                   q: "Do I need to give my name or number?",
@@ -270,8 +270,8 @@ export default async function ValuationPage({ searchParams }: Props) {
               Ready to sell or rent out?
             </h2>
             <p className="mt-2 text-sm text-subtle">
-              Posting on PropertyBD is free. Your listing is checked by our team
-              before it goes live.
+              Posting on Asset Index is free. Your listing is checked by our
+              team before it goes live.
             </p>
             <Link
               href="/advertise"
@@ -373,8 +373,9 @@ function Result({ valuation: v }: { valuation: Valuation | null }) {
             </div>
           </dl>
           <p className="mt-6 text-xs text-subtle">
-            A guide from asking prices on PropertyBD, not a certified valuation.
-            Final prices depend on the property itself and on negotiation.
+            A guide from asking prices on Asset Index, not a certified
+            valuation. Final prices depend on the property itself and on
+            negotiation.
           </p>
         </div>
       )}

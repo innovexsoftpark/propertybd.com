@@ -1,4 +1,4 @@
-// Small client for the PropertyBD Laravel API.
+// Small client for the Asset Index Laravel API.
 // The API base URL comes from NEXT_PUBLIC_API_URL (see .env.example).
 
 export type Vertical = "property" | "car";

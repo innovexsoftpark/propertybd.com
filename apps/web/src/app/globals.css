@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* PropertyBD design tokens. Brand green matches the dark green of the logo. */
+/* Asset Index design tokens. Brand green matches the dark green of the logo. */
 :root {
   --background: #f6f7f5;
   --foreground: #1a1f1c;

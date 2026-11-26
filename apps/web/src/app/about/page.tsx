@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About PropertyBD",
+  title: "About us",
   description:
-    "PropertyBD is a marketplace for land, flats, houses, commercial space and cars across Bangladesh.",
+    "Asset Index is a marketplace for land, flats, houses, commercial space and cars across Bangladesh.",
 };
 
 const OFFER = [
@@ -53,7 +53,7 @@ export default function AboutPage() {
             A simpler way to find a home, a plot or a car in Bangladesh
           </h1>
           <p className="max-w-xl text-subtle">
-            PropertyBD brings land, flats, houses, commercial space and cars
+            Asset Index brings land, flats, houses, commercial space and cars
             together in one marketplace, so buyers, tenants and sellers can find
             each other without the runaround.
           </p>
@@ -71,7 +71,7 @@ export default function AboutPage() {
               call.
             </p>
             <p>
-              We are building PropertyBD to make that easier: real listings,
+              We are building Asset Index to make that easier: real listings,
               clear prices and a direct line to the person selling or renting.
               And because a move often comes with a new car, we put cars on the
               same site.

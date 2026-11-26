@@ -7,12 +7,12 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "PropertyBD: buy, sell and rent property and cars in Bangladesh",
-    template: "%s | PropertyBD",
+    default: "Asset Index: buy, sell and rent property and cars in Bangladesh",
+    template: "%s | Asset Index",
   },
   description:
     "Find land, flats, houses, commercial space and cars for sale or rent across Bangladesh.",
-  openGraph: { siteName: "PropertyBD", type: "website" },
+  openGraph: { siteName: "Asset Index", type: "website" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
