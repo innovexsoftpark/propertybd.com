@@ -22,7 +22,8 @@ class StoreListingRequest extends FormRequest
 
         return [
             'vertical' => ['required', Rule::in(Listing::VERTICALS)],
-            'purpose' => ['required', Rule::in(Listing::PURPOSES)],
+            // Cars are listed for sale only; renting a car is not offered.
+            'purpose' => ['required', Rule::in($isCar ? ['sale'] : Listing::PURPOSES)],
             'title' => ['required', 'string', 'min:10', 'max:150'],
             'description' => ['required', 'string', 'min:30', 'max:5000'],
             'price' => ['required', 'integer', 'min:1', 'max:100000000000'],

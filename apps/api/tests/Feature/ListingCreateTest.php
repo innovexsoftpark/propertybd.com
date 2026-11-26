@@ -71,6 +71,17 @@ class ListingCreateTest extends TestCase
         ]))->assertCreated()->assertJsonPath('data.car.model', 'Civic');
     }
 
+    public function test_a_car_cannot_be_listed_for_rent(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+        $honda = CarMake::where('slug', 'honda')->first();
+
+        $this->postJson('/api/v1/listings', $this->base([
+            'vertical' => 'car', 'purpose' => 'rent', 'title' => 'Honda Civic 2019 for rent',
+            'car' => ['car_make_id' => $honda->id, 'year' => 2019, 'condition' => 'used'],
+        ]))->assertJsonValidationErrors('purpose');
+    }
+
     public function test_a_model_from_another_make_is_rejected(): void
     {
         Sanctum::actingAs(User::factory()->create());

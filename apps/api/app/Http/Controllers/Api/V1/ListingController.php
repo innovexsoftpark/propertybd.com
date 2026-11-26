@@ -37,6 +37,11 @@ class ListingController extends Controller
             'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
         ]);
 
+        // Cars are sale-only, so a car search ignores any purpose filter.
+        if (($f['vertical'] ?? null) === Listing::VERTICAL_CAR) {
+            unset($f['purpose']);
+        }
+
         $query = Listing::published()->with(self::WITH);
 
         foreach (['vertical', 'purpose'] as $col) {

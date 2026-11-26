@@ -20,7 +20,8 @@ export function ListingCard({ listing }: { listing: Listing }) {
   if (listing.car) {
     const c = listing.car;
     facts.push(`${c.year}`, c.condition);
-    if (c.mileage_km !== null) facts.push(`${c.mileage_km.toLocaleString("en-IN")} km`);
+    if (c.mileage_km !== null)
+      facts.push(`${c.mileage_km.toLocaleString("en-IN")} km`);
     if (c.transmission) facts.push(c.transmission);
   }
 
@@ -33,14 +34,24 @@ export function ListingCard({ listing }: { listing: Listing }) {
         No photo yet
       </div>
       <span className="text-xs font-medium uppercase tracking-wide text-brand">
-        {listing.vertical === "car" ? "Car" : listing.purpose === "rent" ? "For rent" : "For sale"}
+        {listing.vertical === "car"
+          ? "Car for sale"
+          : listing.purpose === "rent"
+            ? "For rent"
+            : "For sale"}
       </span>
-      <h3 className="mt-1 line-clamp-2 font-semibold group-hover:text-brand">{listing.title}</h3>
+      <h3 className="mt-1 line-clamp-2 font-semibold group-hover:text-brand">
+        {listing.title}
+      </h3>
       <p className="mt-1 text-lg font-bold">
         {formatBDT(listing.price)}
-        {listing.purpose === "rent" && <span className="text-sm font-normal text-subtle"> /month</span>}
+        {listing.purpose === "rent" && listing.vertical !== "car" && (
+          <span className="text-sm font-normal text-subtle"> /month</span>
+        )}
       </p>
-      {listing.location && <p className="mt-1 text-sm text-subtle">{listing.location.name}</p>}
+      {listing.location && (
+        <p className="mt-1 text-sm text-subtle">{listing.location.name}</p>
+      )}
       <p className="mt-2 text-sm text-subtle">{facts.join(" · ")}</p>
     </Link>
   );

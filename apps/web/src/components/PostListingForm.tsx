@@ -233,6 +233,11 @@ export function PostListingForm({
             ))}
           </fieldset>
 
+          {isCar && (
+            <p className="text-sm text-subtle">
+              Cars are listed for sale only.
+            </p>
+          )}
           {!isCar && (
             <>
               <fieldset className="grid grid-cols-2 gap-2">
