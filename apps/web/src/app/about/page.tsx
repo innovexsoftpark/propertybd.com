@@ -90,6 +90,19 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section id="contact" className="mx-auto max-w-6xl px-4 pt-12">
+        <h2 className="text-xl font-semibold">Contact us</h2>
+        <p className="mt-2 max-w-xl text-subtle">
+          Questions about a listing, your account or advertising? Email us and we will get back to you.
+        </p>
+        <div className="mt-4 inline-flex flex-col rounded-xl border border-line bg-surface p-4">
+          <span className="text-xs font-medium uppercase tracking-wide text-subtle">Email</span>
+          <a href="mailto:bdproperty16@gmail.com" className="mt-1 break-all font-semibold text-brand">
+            bdproperty16@gmail.com
+          </a>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-12">
         <div className="flex flex-col items-start gap-4 rounded-2xl bg-brand/10 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
