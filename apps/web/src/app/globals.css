@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* PropertyBD design tokens. Brand green is a starter colour until the real brand is chosen. */
+/* PropertyBD design tokens. Brand green matches the dark green of the logo. */
 :root {
   --background: #f6f7f5;
   --foreground: #1a1f1c;
@@ -8,7 +8,7 @@
   --muted: #eef1ee;
   --line: #dde3de;
   --subtle: #5b665f;
-  --brand: #0f7b4f;
+  --brand: #237a18;
   --on-brand: #ffffff;
 }
 
@@ -20,7 +20,7 @@
     --muted: #222924;
     --line: #2e3631;
     --subtle: #9aa59e;
-    --brand: #34b27b;
+    --brand: #5cc63a;
     --on-brand: #0b120e;
   }
 }
