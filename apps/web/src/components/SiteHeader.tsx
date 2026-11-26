@@ -4,15 +4,15 @@ import Link from "next/link";
 export function SiteHeader() {
   return (
     <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
         <Link href="/" className="flex shrink-0 items-center">
           <Image
-            src="/logo-horizontal.png"
+            src="/logo-stacked.png"
             alt="PropertyBD home"
-            width={423}
-            height={120}
+            width={199}
+            height={192}
             priority
-            className="h-9 w-auto sm:h-12"
+            className="h-16 w-auto sm:h-20"
           />
         </Link>
         <nav className="flex gap-2.5 text-sm sm:gap-4">
