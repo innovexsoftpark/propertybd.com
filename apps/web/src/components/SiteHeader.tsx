@@ -1,10 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
+import { MobileMenu } from "./MobileMenu";
+
+const NAV = [
+  { href: "/search?vertical=property&purpose=sale", label: "Buy" },
+  { href: "/search?vertical=property&purpose=rent", label: "Rent" },
+  { href: "/search?vertical=car", label: "Cars" },
+  { href: "/valuation", label: "Price check" },
+  { href: "/about", label: "About us" },
+  { href: "/advertise", label: "Advertise" },
+];
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
+    <header className="relative border-b border-line bg-surface">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4 lg:h-24">
         <Link href="/" className="flex shrink-0 items-center">
           <Image
             src="/logo-stacked.png"
@@ -12,26 +22,32 @@ export function SiteHeader() {
             width={454}
             height={400}
             priority
-            className="h-16 w-auto sm:h-20"
+            className="h-16 w-auto lg:h-20"
           />
         </Link>
-        <nav className="flex flex-wrap justify-end gap-x-2.5 gap-y-1 text-sm sm:gap-x-4">
-          <Link href="/search?vertical=property&purpose=sale">Buy</Link>
-          <Link href="/search?vertical=property&purpose=rent">Rent</Link>
-          <Link href="/search?vertical=car">Cars</Link>
-          <Link href="/valuation" className="whitespace-nowrap">
-            Price check
-          </Link>
-          <Link href="/about" className="whitespace-nowrap">
-            About us
-          </Link>
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-8 text-[15px] font-medium">
+            {NAV.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="whitespace-nowrap py-2 hover:text-brand"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="flex items-center gap-2">
           <Link
             href="/post-property"
-            className="whitespace-nowrap rounded-md bg-brand px-2.5 py-1 font-semibold text-on-brand"
+            className="whitespace-nowrap rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand"
           >
             Post free ad
           </Link>
-        </nav>
+          <MobileMenu links={NAV} />
+        </div>
       </div>
     </header>
   );
