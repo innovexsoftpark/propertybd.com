@@ -32,7 +32,10 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-subtle">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <span>© PropertyBD. Land, flats, houses and cars across Bangladesh.</span>
-          <Link href="/advertise" className="hover:text-brand">Advertise with us</Link>
+          <div className="flex gap-4">
+            <Link href="/about" className="hover:text-brand">About us</Link>
+            <Link href="/advertise" className="hover:text-brand">Advertise with us</Link>
+          </div>
         </div>
       </div>
     </footer>

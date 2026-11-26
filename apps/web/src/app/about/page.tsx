@@ -1,0 +1,114 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "About PropertyBD",
+  description:
+    "PropertyBD is a marketplace for land, flats, houses, commercial space and cars across Bangladesh.",
+};
+
+const OFFER = [
+  {
+    title: "Property to buy and rent",
+    body: "Flats, houses, land and commercial space, with prices in taka and sizes in sqft, katha or decimal.",
+  },
+  {
+    title: "Cars in the same place",
+    body: "Search cars by make, model, year and mileage, without opening a second app.",
+  },
+  {
+    title: "Talk to the seller directly",
+    body: "Contact owners and agents yourself. We do not sit between you and the person you are dealing with.",
+  },
+  {
+    title: "Search that fits how you look",
+    body: "Filter by area, type, budget and size, and narrow down to what you actually need.",
+  },
+];
+
+const PROMISES = [
+  { title: "Reviewed before it goes live", body: "Every new listing is checked by our team before it appears on the site." },
+  { title: "Clear prices", body: "Listings show the asking price or monthly rent up front, so there are no surprises when you call." },
+  { title: "Free to post", body: "Owners can list a property or car without paying. Optional promotion will come later." },
+];
+
+export default function AboutPage() {
+  return (
+    <>
+      <section className="bg-brand/10">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-14 sm:py-20">
+          <span className="text-xs font-semibold uppercase tracking-wide text-brand">About us</span>
+          <h1 className="max-w-2xl text-3xl font-bold text-balance sm:text-4xl">
+            A simpler way to find a home, a plot or a car in Bangladesh
+          </h1>
+          <p className="max-w-xl text-subtle">
+            PropertyBD brings land, flats, houses, commercial space and cars together in one marketplace, so
+            buyers, tenants and sellers can find each other without the runaround.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-2">
+        <div>
+          <h2 className="text-xl font-semibold">Why we started</h2>
+          <div className="mt-3 flex flex-col gap-3 text-subtle">
+            <p>
+              Looking for a place to live or a plot to buy usually means scrolling through social media groups,
+              calling numbers that no longer answer and finding out the price only at the end of the call.
+            </p>
+            <p>
+              We are building PropertyBD to make that easier: real listings, clear prices and a direct line to
+              the person selling or renting. And because a move often comes with a new car, we put cars on the
+              same site.
+            </p>
+          </div>
+        </div>
+        <div>
+          <h2 className="text-xl font-semibold">What we promise</h2>
+          <ul className="mt-3 flex flex-col gap-3">
+            {PROMISES.map((p) => (
+              <li key={p.title} className="rounded-xl border border-line bg-surface p-4">
+                <h3 className="font-semibold">{p.title}</h3>
+                <p className="mt-1 text-sm text-subtle">{p.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-y border-line bg-surface">
+        <div className="mx-auto max-w-6xl px-4 py-12">
+          <h2 className="mb-6 text-xl font-semibold">What you can do here</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {OFFER.map((o) => (
+              <div key={o.title} className="rounded-xl border border-line bg-background p-5">
+                <h3 className="font-semibold">{o.title}</h3>
+                <p className="mt-2 text-sm text-subtle">{o.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <div className="flex flex-col items-start gap-4 rounded-2xl bg-brand/10 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h2 className="text-xl font-semibold">Ready to start?</h2>
+            <p className="mt-1 text-sm text-subtle">Browse what is listed today, or tell us about yours.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/search?vertical=property&purpose=sale"
+              className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-on-brand"
+            >
+              Browse listings
+            </Link>
+            <Link href="/advertise" className="rounded-lg border border-line bg-surface px-6 py-2.5 text-sm font-semibold">
+              Advertise with us
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
