@@ -10,14 +10,18 @@ export function AdvertiseForm() {
 
   if (sent) {
     return (
-      <p role="status" className="rounded-xl border border-brand bg-brand/10 p-6 text-sm">
+      <p
+        role="status"
+        className="rounded-xl border border-brand bg-brand/10 p-6 text-sm"
+      >
         Thanks. This form is a preview and did not send anything yet. Once it is
         connected, our team will reply within one working day.
       </p>
     );
   }
 
-  const field = "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm";
+  const field =
+    "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm";
 
   return (
     <form

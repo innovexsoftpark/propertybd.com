@@ -269,6 +269,54 @@ export default async function ValuationPage({ searchParams }: Props) {
           </div>
         </div>
       </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <h2 className="text-2xl font-bold">Before you rely on an estimate</h2>
+        <p className="mt-1 max-w-2xl text-sm text-subtle">
+          This tool reads asking prices, not the papers or the building. Check
+          these yourself, or with a lawyer or valuer, before you buy or lend.
+        </p>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            [
+              "Title and ownership",
+              "Deed, khatian and mutation in the seller's name, with matching plot details.",
+            ],
+            [
+              "Approvals",
+              "An approved plan for a building, and no court case or mortgage on the land.",
+            ],
+            [
+              "Access and boundaries",
+              "Road access, and boundaries that match the papers on the ground.",
+            ],
+            [
+              "Condition",
+              "Structure, damp, water, gas and power, seen on a visit.",
+            ],
+          ].map(([t, b]) => (
+            <li
+              key={t}
+              className="rounded-xl border border-line bg-surface p-5"
+            >
+              <h3 className="font-semibold">{t}</h3>
+              <p className="mt-1 text-sm text-subtle">{b}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-sm">
+          <Link
+            href="/news/land-papers-checklist"
+            className="font-semibold text-brand"
+          >
+            Read the land papers checklist
+          </Link>{" "}
+          ·{" "}
+          <Link href="/home-loan" className="font-semibold text-brand">
+            Work out a home loan instalment
+          </Link>
+        </p>
+      </section>
     </>
   );
 }

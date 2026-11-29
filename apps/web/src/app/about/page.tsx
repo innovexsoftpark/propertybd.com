@@ -134,10 +134,10 @@ export default function AboutPage() {
               Email
             </span>
             <a
-              href="mailto:bdproperty16@gmail.com"
+              href="mailto:info.assetindex@gmail.com"
               className="mt-1 break-all font-semibold text-brand"
             >
-              bdproperty16@gmail.com
+              info.assetindex@gmail.com
             </a>
           </div>
         </div>

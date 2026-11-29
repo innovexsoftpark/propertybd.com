@@ -28,8 +28,14 @@ export default async function ListingPage({ params }: Props) {
   }
   if (listing.car) {
     const c = listing.car;
-    facts.push(["Make", c.make], ["Model", c.model], ["Year", String(c.year)], ["Condition", c.condition]);
-    if (c.mileage_km !== null) facts.push(["Mileage", `${c.mileage_km.toLocaleString("en-IN")} km`]);
+    facts.push(
+      ["Make", c.make],
+      ["Model", c.model],
+      ["Year", String(c.year)],
+      ["Condition", c.condition],
+    );
+    if (c.mileage_km !== null)
+      facts.push(["Mileage", `${c.mileage_km.toLocaleString("en-IN")} km`]);
     if (c.fuel) facts.push(["Fuel", c.fuel]);
     if (c.transmission) facts.push(["Transmission", c.transmission]);
   }
@@ -40,8 +46,14 @@ export default async function ListingPage({ params }: Props) {
       <h1 className="mt-1 text-2xl font-bold">{listing.title}</h1>
       <p className="mt-2 text-2xl font-bold text-brand">
         {formatBDT(listing.price)}
-        {listing.purpose === "rent" && <span className="text-base font-normal text-subtle"> /month</span>}
-        {listing.price_negotiable && <span className="ml-2 text-sm font-normal text-subtle">Negotiable</span>}
+        {listing.purpose === "rent" && (
+          <span className="text-base font-normal text-subtle"> /month</span>
+        )}
+        {listing.price_negotiable && (
+          <span className="ml-2 text-sm font-normal text-subtle">
+            Negotiable
+          </span>
+        )}
       </p>
       <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {facts.map(([k, v]) => (

@@ -31,7 +31,10 @@ export function SearchBox() {
   }
 
   return (
-    <form onSubmit={submit} className="w-full max-w-2xl rounded-2xl bg-surface p-4 shadow-lg">
+    <form
+      onSubmit={submit}
+      className="w-full max-w-2xl rounded-2xl bg-surface p-4 shadow-lg"
+    >
       <div role="tablist" className="mb-3 flex gap-2">
         {TABS.map((t) => (
           <button
@@ -41,7 +44,9 @@ export function SearchBox() {
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
             className={`rounded-full px-4 py-1.5 text-sm font-medium ${
-              tab === t.id ? "bg-brand text-on-brand" : "bg-muted text-foreground"
+              tab === t.id
+                ? "bg-brand text-on-brand"
+                : "bg-muted text-foreground"
             }`}
           >
             {t.label}
@@ -67,10 +72,17 @@ export function SearchBox() {
           aria-label="Search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={tab === "cars" ? "Make or model, e.g. Toyota Axio" : "Area, e.g. Dhanmondi"}
+          placeholder={
+            tab === "cars"
+              ? "Make or model, e.g. Toyota Axio"
+              : "Area, e.g. Dhanmondi"
+          }
           className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm"
         />
-        <button type="submit" className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-on-brand">
+        <button
+          type="submit"
+          className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-on-brand"
+        >
           Search
         </button>
       </div>

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CarMakeController;
+use App\Http\Controllers\Api\V1\HomeLoanRequestController;
 use App\Http\Controllers\Api\V1\InquiryController;
 use App\Http\Controllers\Api\V1\ListingController;
 use App\Http\Controllers\Api\V1\LocationController;
@@ -19,6 +20,7 @@ Route::prefix('v1')->group(function () {
     Route::get('locations', [LocationController::class, 'index']);
     Route::get('car-makes', [CarMakeController::class, 'index']);
     Route::get('valuation', [ValuationController::class, 'estimate'])->middleware('throttle:30,1');
+    Route::post('home-loan-requests', [HomeLoanRequestController::class, 'store'])->middleware('throttle:5,1');
     Route::get('listings', [ListingController::class, 'index']);
     Route::get('listings/{slug}', [ListingController::class, 'show']);
     Route::post('listings/{slug}/inquiries', [InquiryController::class, 'store'])->middleware('throttle:5,1');

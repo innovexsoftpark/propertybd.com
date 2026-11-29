@@ -4,11 +4,23 @@ import { SearchBox } from "@/components/SearchBox";
 import { searchListings } from "@/lib/api";
 
 const CATEGORIES = [
-  { label: "Flats for sale", href: "/search?vertical=property&purpose=sale&type=flat" },
-  { label: "Flats for rent", href: "/search?vertical=property&purpose=rent&type=flat" },
+  {
+    label: "Flats for sale",
+    href: "/search?vertical=property&purpose=sale&type=flat",
+  },
+  {
+    label: "Flats for rent",
+    href: "/search?vertical=property&purpose=rent&type=flat",
+  },
   { label: "Houses", href: "/search?vertical=property&type=house" },
-  { label: "Land and plots", href: "/search?vertical=property&purpose=sale&type=land" },
-  { label: "Commercial space", href: "/search?vertical=property&type=commercial" },
+  {
+    label: "Land and plots",
+    href: "/search?vertical=property&purpose=sale&type=land",
+  },
+  {
+    label: "Commercial space",
+    href: "/search?vertical=property&type=commercial",
+  },
   { label: "Cars", href: "/search?vertical=car" },
 ];
 
@@ -24,7 +36,8 @@ export default async function Home() {
             Find your next home, plot or car in Bangladesh
           </h1>
           <p className="max-w-xl text-subtle">
-            Land, flats, houses, commercial space and cars, from owners and verified agents.
+            Land, flats, houses, commercial space and cars, from owners and
+            verified agents.
           </p>
           <SearchBox />
         </div>

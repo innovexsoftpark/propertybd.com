@@ -6,9 +6,17 @@ const NAV = [
   { href: "/search?vertical=property&purpose=sale", label: "Buy" },
   { href: "/search?vertical=property&purpose=rent", label: "Rent" },
   { href: "/search?vertical=car", label: "Cars" },
+  { href: "/home-loan", label: "Home loan" },
   { href: "/valuation", label: "Price check" },
-  { href: "/about", label: "About us" },
+  { href: "/news", label: "Guides" },
   { href: "/advertise", label: "Advertise" },
+];
+
+// The phone menu has room for the pages the desktop bar leaves out.
+const MOBILE_NAV = [
+  ...NAV,
+  { href: "/about", label: "About us" },
+  { href: "/login", label: "Log in" },
 ];
 
 export function SiteHeader() {
@@ -26,7 +34,7 @@ export function SiteHeader() {
           />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-8 text-[15px] font-medium">
+          <ul className="flex items-center gap-6 text-[15px] xl:gap-8 font-medium">
             {NAV.map((l) => (
               <li key={l.href}>
                 <Link
@@ -41,12 +49,18 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <Link
+            href="/login"
+            className="hidden whitespace-nowrap px-2 py-2.5 text-sm font-semibold hover:text-brand sm:block"
+          >
+            Log in
+          </Link>
+          <Link
             href="/post-property"
             className="whitespace-nowrap rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand"
           >
             Post free ad
           </Link>
-          <MobileMenu links={NAV} />
+          <MobileMenu links={MOBILE_NAV} />
         </div>
       </div>
     </header>
@@ -66,13 +80,19 @@ export function SiteFooter() {
               01971-871496
             </a>
             <a
-              href="mailto:bdproperty16@gmail.com"
+              href="mailto:info.assetindex@gmail.com"
               className="hover:text-brand"
             >
-              bdproperty16@gmail.com
+              info.assetindex@gmail.com
             </a>
+            <Link href="/home-loan" className="hover:text-brand">
+              Home loan
+            </Link>
             <Link href="/valuation" className="hover:text-brand">
               Price check
+            </Link>
+            <Link href="/news" className="hover:text-brand">
+              Guides
             </Link>
             <Link href="/about" className="hover:text-brand">
               About us
