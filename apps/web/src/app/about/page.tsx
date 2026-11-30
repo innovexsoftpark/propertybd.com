@@ -96,7 +96,7 @@ export default function AboutPage() {
 
       <section className="border-y border-line bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-12">
-          <h2 className="mb-6 text-xl font-semibold">What you can do here</h2>
+          <h2 className="mb-6 text-xl font-semibold">Why Asset Index?</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {OFFER.map((o) => (
               <div
@@ -108,6 +108,26 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 pt-12 md:grid-cols-2">
+        <div>
+          <h2 className="text-xl font-semibold">Who we are</h2>
+          <p className="mt-3 text-subtle">
+            Asset Index is built and run by Innovex Softpark. We look after the
+            website, review new listings and answer questions from buyers,
+            tenants and sellers.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-xl font-semibold">Your safety comes first</h2>
+          <p className="mt-3 text-subtle">
+            Always see a property or car in person before you pay anything.
+            Asset Index never asks you for a booking fee or deposit by phone. If
+            someone uses our name to ask you for money, please call or email us
+            using the contact details below.
+          </p>
         </div>
       </section>
 
