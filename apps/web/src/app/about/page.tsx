@@ -166,6 +166,19 @@ export default function AboutPage() {
               facebook.com/assetindexbd
             </a>
           </div>
+          <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
+            <span className="text-xs font-medium uppercase tracking-wide text-subtle">
+              YouTube
+            </span>
+            <a
+              href="https://www.youtube.com/@assetindex-g6r"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 font-semibold text-brand"
+            >
+              Watch on YouTube
+            </a>
+          </div>
         </div>
       </section>
 

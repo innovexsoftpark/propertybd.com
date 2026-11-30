@@ -119,6 +119,23 @@ export function SiteFooter() {
               </svg>
               Facebook
             </a>
+            <a
+              href="https://www.youtube.com/@assetindex-g6r"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Asset Index on YouTube (opens in a new tab)"
+              className="inline-flex items-center gap-1 hover:text-brand"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="currentColor"
+              >
+                <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z" />
+              </svg>
+              YouTube
+            </a>
             <Link href="/home-loan" className="hover:text-brand">
               Home loan
             </Link>
