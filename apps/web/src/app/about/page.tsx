@@ -153,6 +153,19 @@ export default function AboutPage() {
               Follow Asset Index
             </a>
           </div>
+          <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
+            <span className="text-xs font-medium uppercase tracking-wide text-subtle">
+              Facebook
+            </span>
+            <a
+              href="https://www.facebook.com/assetindexbd"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 font-semibold text-brand"
+            >
+              facebook.com/assetindexbd
+            </a>
+          </div>
         </div>
       </section>
 
