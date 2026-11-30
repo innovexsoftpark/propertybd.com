@@ -7,7 +7,7 @@ const NAV = [
   { href: "/search?vertical=property&purpose=rent", label: "Rent" },
   { href: "/search?vertical=car", label: "Cars" },
   { href: "/home-loan", label: "Home loan" },
-  { href: "/valuation", label: "Price check" },
+  { href: "/valuation-tool", label: "Valuation Tool" },
   { href: "/news", label: "Guides" },
   { href: "/advertise", label: "Advertise" },
 ];
@@ -88,8 +88,8 @@ export function SiteFooter() {
             <Link href="/home-loan" className="hover:text-brand">
               Home loan
             </Link>
-            <Link href="/valuation" className="hover:text-brand">
-              Price check
+            <Link href="/valuation-tool" className="hover:text-brand">
+              Valuation Tool
             </Link>
             <Link href="/news" className="hover:text-brand">
               Guides
