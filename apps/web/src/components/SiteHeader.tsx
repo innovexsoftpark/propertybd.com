@@ -27,10 +27,10 @@ export function SiteHeader() {
           <Image
             src="/logo-stacked.png"
             alt="Asset Index home"
-            width={454}
-            height={400}
+            width={463}
+            height={480}
             priority
-            className="h-16 w-auto lg:h-20"
+            className="h-16 w-auto rounded-md lg:h-20"
           />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
