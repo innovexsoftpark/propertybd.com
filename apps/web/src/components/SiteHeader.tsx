@@ -27,8 +27,8 @@ export function SiteHeader() {
           <Image
             src="/logo-stacked.png"
             alt="Asset Index home"
-            width={454}
-            height={400}
+            width={771}
+            height={800}
             priority
             className="h-16 w-auto lg:h-20"
           />
