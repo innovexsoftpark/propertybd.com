@@ -43,6 +43,24 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 pt-10">
+        <h2 className="mb-4 text-xl font-semibold">
+          See Asset Index in 20 seconds
+        </h2>
+        <video
+          className="aspect-video w-full rounded-xl border border-line bg-surface"
+          src="/videos/asset-index-promo-web.mp4"
+          poster="/videos/promo-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+          preload="metadata"
+          aria-label="Short video about Asset Index: buy, sell or rent flats, houses, land and commercial space, buy and sell cars, and post a free ad."
+        />
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-10">
         <h2 className="mb-4 text-xl font-semibold">Browse by category</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
