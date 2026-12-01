@@ -151,6 +151,19 @@ export default function AboutPage() {
           </div>
           <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
             <span className="text-xs font-medium uppercase tracking-wide text-subtle">
+              WhatsApp
+            </span>
+            <a
+              href="https://wa.me/8801977179498"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 font-semibold text-brand"
+            >
+              01977-179498
+            </a>
+          </div>
+          <div className="inline-flex flex-col rounded-xl border border-line bg-surface p-4">
+            <span className="text-xs font-medium uppercase tracking-wide text-subtle">
               Email
             </span>
             <a
