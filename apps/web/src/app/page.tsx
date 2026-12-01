@@ -37,6 +37,24 @@ const POPULAR_LOCATIONS = [
   { name: "Bashundhara R/A", slug: "dhaka-bashundhara-ra", region: "Dhaka" },
   { name: "Mirpur", slug: "dhaka-mirpur", region: "Dhaka" },
   { name: "Gazipur", slug: "gazipur", region: "Dhaka division" },
+  { name: "Aftab Nagar", slug: "dhaka-aftab-nagar", region: "Dhaka" },
+  { name: "Jalshiri Abashon", slug: "dhaka-jalshiri-abashon", region: "Dhaka" },
+  {
+    name: "Sunvalley Abashon",
+    slug: "dhaka-sunvalley-abashon",
+    region: "Dhaka",
+  },
+  {
+    name: "Purbachal Residential Model Town",
+    slug: "narayanganj-purbachal",
+    region: "Narayanganj",
+  },
+  { name: "Green Model Town", slug: "dhaka-green-model-town", region: "Dhaka" },
+  {
+    name: "Bashundhara Riverview",
+    slug: "dhaka-bashundhara-riverview",
+    region: "Dhaka",
+  },
 ];
 
 // Each point describes something the site does today.
