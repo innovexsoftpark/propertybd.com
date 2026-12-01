@@ -37,9 +37,6 @@ const POPULAR_LOCATIONS = [
   { name: "Bashundhara R/A", slug: "dhaka-bashundhara-ra", region: "Dhaka" },
   { name: "Mirpur", slug: "dhaka-mirpur", region: "Dhaka" },
   { name: "Gazipur", slug: "gazipur", region: "Dhaka division" },
-  { name: "Chattogram", slug: "chattogram", region: "Chattogram" },
-  { name: "Cox's Bazar", slug: "coxs-bazar", region: "Chattogram division" },
-  { name: "Sylhet", slug: "sylhet", region: "Sylhet" },
 ];
 
 // Each point describes something the site does today.
