@@ -22,7 +22,7 @@ const MOBILE_NAV = [
 export function SiteHeader() {
   return (
     <header className="relative border-b border-line bg-surface">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4 lg:h-24">
+      <div className="mx-auto flex h-28 max-w-6xl items-center justify-between gap-4 px-4 lg:h-36">
         <Link href="/" className="flex shrink-0 items-center">
           <Image
             src="/logo-stacked.png"
@@ -30,7 +30,7 @@ export function SiteHeader() {
             width={463}
             height={480}
             priority
-            className="h-16 w-auto rounded-md lg:h-20"
+            className="h-24 w-auto rounded-md lg:h-30"
           />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">

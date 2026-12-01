@@ -32,7 +32,7 @@ export default async function Home() {
     <>
       {/* First screen: the 25-second promo reel fills the viewport. Phones in
           portrait get the vertical cut so the text in the video is not cropped. */}
-      <section className="relative h-[calc(100svh-81px)] w-full sm:h-[calc(100svh-97px)] overflow-hidden bg-black">
+      <section className="relative h-[calc(100svh-113px)] w-full lg:h-[calc(100svh-145px)] overflow-hidden bg-black">
         <video
           className="absolute inset-0 h-full w-full object-cover"
           poster="/videos/promo-poster.jpg"
