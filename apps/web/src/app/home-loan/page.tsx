@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { EmiCalculator } from "@/components/EmiCalculator";
 import { HomeLoanBanks } from "@/components/HomeLoanBanks";
@@ -95,6 +96,18 @@ export default async function HomeLoanPage() {
 
   return (
     <>
+      {/* Photo supplied by the owner, shown right under the header. */}
+      <div className="relative aspect-[4/3] w-full bg-surface sm:aspect-[16/8] lg:aspect-[16/6] lg:max-h-[560px]">
+        <Image
+          src="/home-loan/hero.jpg"
+          alt="A newly married couple smiling outside their family home"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[45%_40%]"
+        />
+      </div>
+
       <section className="border-b border-line bg-surface">
         <div className="mx-auto grid max-w-6xl gap-4 px-4 py-10 md:py-14">
           <p className="text-sm font-semibold uppercase tracking-wide text-brand">
