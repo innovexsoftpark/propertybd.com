@@ -206,7 +206,7 @@ export default function ServicesPage() {
           src="/services/hero.jpg"
           alt="Asset Index staff helping customers with flats, cars, prices and paperwork in an office"
           width={2000}
-          height={1116}
+          height={841}
           priority
           sizes="(min-width: 768px) 90vw, 100vw"
           className="mx-auto block h-auto max-h-[50svh] w-auto max-w-full"
