@@ -198,15 +198,18 @@ const FAQ = [
 export default function ServicesPage() {
   return (
     <>
-      {/* Owner's office photo, right under the header, half a screen tall. */}
-      <div className="relative aspect-[16/9] w-full bg-surface md:aspect-auto md:h-[50svh] md:min-h-[320px]">
+      {/* Owner's office photo, right under the header. Shown whole (never
+          cropped): at most half the screen tall, and never wider than the
+          screen, so on phones it shrinks to the full width. */}
+      <div className="w-full bg-surface">
         <Image
           src="/services/hero.jpg"
           alt="Asset Index staff helping customers with flats, cars, prices and paperwork in an office"
-          fill
+          width={2000}
+          height={1116}
           priority
-          sizes="100vw"
-          className="object-cover object-[50%_55%]"
+          sizes="(min-width: 768px) 90vw, 100vw"
+          className="mx-auto block h-auto max-h-[50svh] w-auto max-w-full"
         />
       </div>
 
