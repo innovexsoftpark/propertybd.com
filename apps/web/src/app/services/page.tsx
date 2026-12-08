@@ -198,9 +198,8 @@ const FAQ = [
 export default function ServicesPage() {
   return (
     <>
-      {/* Owner's office photo, right under the header. Shown whole (never
-          cropped): at most half the screen tall, and never wider than the
-          screen, so on phones it shrinks to the full width. */}
+      {/* Owner's office photo, right under the header, edge to edge.
+          Shown whole (never cropped), so its height follows its width. */}
       <div className="w-full bg-surface">
         <Image
           src="/services/hero.jpg"
@@ -208,8 +207,8 @@ export default function ServicesPage() {
           width={2000}
           height={841}
           priority
-          sizes="(min-width: 768px) 90vw, 100vw"
-          className="mx-auto block h-auto max-h-[50svh] w-auto max-w-full"
+          sizes="100vw"
+          className="block h-auto w-full"
         />
       </div>
 
